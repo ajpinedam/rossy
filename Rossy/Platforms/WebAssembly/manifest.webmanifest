@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "Rossy",
+  "display": "standalone",
+  "name": "Rossy",
+  "short_name": "Rossy",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

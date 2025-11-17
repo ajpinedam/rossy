@@ -1,0 +1,164 @@
+﻿<Page x:Class="Rossy.Presentation.SecondPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:Rossy.Presentation"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:converters="using:Rossy.Converters"
+      xmlns:c="using:Contenido.Presentation.Controls"
+      xmlns:um="using:Uno.Material"
+      Background="{ThemeResource BackgroundBrush}">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <converters:InvertBoolConverter x:Key="BoolToInvertBool" />
+            <DataTemplate x:Key="DataTemplate1">
+                <ScrollViewer>
+                    <StackPanel>
+                        <!-- Target Info -->
+                        <c:BreadcrumbView Margin="16"
+                                      Breadcrumb="{Binding GoalBreadcrumb}" />
+
+                        <StackPanel Margin="0,16"
+                                    Background="{StaticResource Color07Brush}">
+
+                            <c:ValuePickerButton ActiveCommand="{Binding [SelectName]}"
+                                                 Content="{Binding [Name]}"
+                                                 PlaceholderText="Target"
+                                                 SelectText="Set target name"
+                                                 Style="{StaticResource TextPickerButtonStyle}"
+                                                 Background="{StaticResource Color07Brush}"
+                                                 Foreground="{StaticResource Color06Brush}" />
+                        </StackPanel>
+
+                        <Grid Background="LightGreen">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Edit View" FontWeight="Bold" Margin="0,0,0,10"/> "
+                            <TextBlock Grid.Row="1" Text="{Binding Name}"  />
+                        </Grid>
+                        <StackPanel Margin="0,16"
+                                    Background="{StaticResource Color07Brush}">
+                            <c:ValuePickerButton ActiveCommand="{Binding [SelectStatus]}"
+                                                 Content="{Binding [Status]}"
+                                                 PlaceholderText="Phase"
+                                                 SelectText="Select"
+                                                 Style="{StaticResource StatusValuePickerButtonStyle}"
+                                                 Background="{StaticResource Color07Brush}"
+                                                 Foreground="{StaticResource Color06Brush}" />
+
+                            <Border Style="{StaticResource BorderSeparatorStyle}" />
+
+                            <c:ValuePickerButton ActiveCommand="{Binding [SelectProviders]}"
+                                                 Content="{Binding [EditableAssignedProvidersString]}"
+                                                 PlaceholderText="Assign To"
+                                                 SelectText="Select"
+                                                 Background="{StaticResource Color07Brush}"
+                                                 Foreground="{StaticResource Color06Brush}" />
+
+                            <Border Style="{StaticResource BorderSeparatorStyle}" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </DataTemplate>
+            <DataTemplate x:Key="DataTemplate2">
+                <ScrollViewer>
+                    <StackPanel>
+                        <c:BreadcrumbView Margin="20,20,20,30"
+                                          Breadcrumb="{Binding TargetBreadcrumb}" />
+
+                        <c:NotificationControl x:Name="NotificationControl"
+                                               x:Uid="TargetDetailsPage_NoRecentDataNotification"
+                                               Message="There is no recent data to display. Data from previous authorization periods is not available at this time."
+                                               Visibility="Collapsed"
+                                               Grid.Row="1"
+                                               Margin="16,0,16,0" />
+
+                        <c:NotificationControl x:Uid="TargetDetailsPage_FadePromptNotification"
+                                               Message="The current prompt level met mastery criteria."
+                                               Style="{StaticResource AlertWithTextButtonNotificationStyle}"
+                                               Visibility="{Binding [ShowFadePromptOption], Converter={StaticResource TrueToVisible}, TargetNullValue=Collapsed, FallbackValue=Collapsed}"
+                                               Margin="16,0,16,19"/>
+                        <Grid Background="LightPink">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Detailed View" FontWeight="Bold" Margin="0,0,0,10"/> "
+                            <TextBlock Grid.Row="1" Text="{Binding Name}"  />
+                            <TextBlock Grid.Row="2" Text="{Binding Description}"  />
+                            <Image Grid.Row="3" Source="{Binding ImageUrl}" Height="100" Width="100" />
+                        </Grid>
+                        <Border x:Name="ChartBorder"
+                                Visibility="Collapsed">
+                            <Border Height="230"
+                                    Margin="0,0,0,18"
+                                    Padding="3,0">
+                                <StackPanel Style="{StaticResource DefaultStackPanelCardStyle}"
+                                        Margin="16,8,16,16">
+                                    <c:KeyValueRow x:Uid="Configuration_AssignedProviders_KeyValueRow"
+                                               Header="Assign to"
+                                               Value="{Binding [AssignedProvidersString]}" />
+                                    <c:KeyValueRow x:Uid="Configuration_HighPriority_KeyValueRow"
+                                               Header="High priority"
+                                               Value="{Binding [Target].HighPriority, Converter={StaticResource FromBoolToYesNo}}" />
+                                    <c:KeyValueRow x:Uid="Configuration_TargetMasteryDate_KeyValueRow"
+                                               Header="Targeted mastery date"
+                                               Value="{Binding [Target].TargetMasteryDate.Date, Converter={StaticResource DateTimeToDateString}}"
+                                               ShowBottomBorder="False" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+  <Grid utu:SafeArea.Insets="VisibleBounds">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+    </Grid.RowDefinitions>
+        <utu:NavigationBar Content="Second Page" />
+        <Button Grid.Row="1"
+                Content="Toggle Edit Mode"
+                Command="{Binding ToggleEditMode}"
+                HorizontalAlignment="Center"
+                Margin="0,10" />
+        <ContentControl x:Name="PageMode"
+                        Grid.Row="2"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+      
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <StateTrigger IsActive="{Binding IsInEditMode}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="PageMode.ContentTemplate"
+                               Value="{StaticResource DataTemplate1}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <StateTrigger IsActive="{Binding IsInEditMode, Converter={StaticResource BoolToInvertBool}}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="PageMode.ContentTemplate"
+                               Value="{StaticResource DataTemplate2}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+  </Grid>
+</Page>
